@@ -251,6 +251,94 @@ h2.lang-mr { font: 400 clamp(26px, 6.5vw, 34px)/1.45 var(--mr-d); }
 .music .mlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .music:not(.on)::after { content: ""; position: absolute; width: 30px; height: 1.5px; background: var(--gold-d); transform: rotate(-45deg); }
 
+
+/* ================= mobile-first layout =================
+   Base rules below are for phones; min-width queries scale up for tablets/desktop. */
+body { font-size: 18px; }
+.wrap { padding: 0 14px; }
+.sec { padding: 26px 0; }
+.card { padding: 54px 20px 58px; outline-offset: -8px; }
+.sprig { width: 58px; opacity: .9; }
+.sprig.tl, .sprig.tr { top: 12px; } .sprig.bl, .sprig.br { bottom: 12px; }
+.sprig.tl, .sprig.bl { left: 12px; } .sprig.tr, .sprig.br { right: 12px; }
+h2 { font-size: clamp(28px, 8.4vw, 40px); }
+.kicker { font-size: 16px; line-height: 1.5; }
+.orn { width: 170px; margin: 10px auto 16px; }
+
+.hero { min-height: 100svh; padding: 64px 14px 24px; place-items: center; }
+.hero .card { width: 100%; max-width: 540px; min-height: min(640px, calc(100svh - 104px)); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 56px 18px 52px; }
+.hero h1 { font-size: clamp(66px, 20vw, 124px); }
+.hero .sub { font-size: clamp(22px, 6.4vw, 30px); margin: 12px 0 4px; }
+.hero .when { font-size: 17px; }
+
+.marquee { padding: 12px 0; }
+.mq-track span { font-size: 19px; padding-right: 20px; gap: 20px; }
+
+.fam { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.fam div { padding: 14px 10px; }
+
+.couple .nm { font-size: clamp(58px, 17vw, 88px); }
+.couple .with { font-size: 22px; }
+.couple .par { font-size: 17px; }
+
+.tiles { gap: 10px; max-width: 360px; margin: 16px auto 6px; }
+.tile { outline-offset: 3px; }
+.tile b { font-size: clamp(28px, 9vw, 46px); }
+.tile b.sm { font-size: clamp(16px, 4.8vw, 24px); }
+.count { gap: 6px; max-width: 360px; margin: 20px auto 0; }
+.count div { padding: 10px 0 8px; }
+.count b { font-size: clamp(24px, 7.2vw, 36px); }
+.count span { font-size: 13px; }
+
+.msg p { font-size: 18px; }
+.sign { font-size: clamp(30px, 9vw, 38px); }
+
+.tl { padding-left: 56px; }
+.tl-line { left: 21px; }
+.tl-node { left: -56px; top: 22px; width: 44px; height: 44px; }
+.tl-node svg { width: 28px; height: 28px; }
+.tl-card { padding: 16px 16px 18px; }
+.dhead { gap: 8px 10px; }
+.dhead span { font-size: 18px; line-height: 1.35; }
+.ev { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 0 4px; }
+.ev .t { font-size: 17px; }
+.ev h3 { font-size: 22px; }
+.btn { width: 100%; }
+
+.venue { padding: 22px 16px; }
+.joy { padding: 44px 18px; }
+.joy p { font-size: 19px; }
+.end { padding: 48px 18px 96px; }
+.comp b { font-size: 19px; }
+
+.lang { top: 10px; right: 10px; }
+.lang button { font-size: 15px; padding: 6px 12px; min-height: 38px; }
+.music { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 50px; height: 50px; }
+
+@media (min-width: 600px) {
+  body { font-size: 19px; }
+  .wrap { padding: 0 24px; }
+  .sec { padding: 48px 0; }
+  .card { padding: 68px 56px; outline-offset: -9px; }
+  .sprig { width: 110px; }
+  .sprig.tl, .sprig.tr { top: 14px; } .sprig.bl, .sprig.br { bottom: 14px; }
+  .sprig.tl, .sprig.bl { left: 14px; } .sprig.tr, .sprig.br { right: 14px; }
+  .hero .card { padding: 72px 48px; }
+  .fam { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tiles { gap: 18px; max-width: 430px; }
+  .tile { outline-offset: 4px; }
+  .count { gap: 10px; max-width: 440px; }
+  .tl { padding-left: 72px; }
+  .tl-line { left: 28px; }
+  .tl-node { left: -62px; top: 26px; width: 50px; height: 50px; }
+  .tl-node svg { width: 32px; height: 32px; }
+  .tl-card { padding: 20px 24px; }
+  .ev { grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+  .btn { width: auto; }
+  .lang { top: 14px; right: 14px; }
+  .music { right: 18px; bottom: 18px; width: 56px; height: 56px; }
+  .mq-track span { font-size: 22px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .seal { animation: none; }
@@ -261,3 +349,5 @@ h2.lang-mr { font: 400 clamp(26px, 6.5vw, 34px)/1.45 var(--mr-d); }
   .drawframe rect, .knot path { stroke-dashoffset: 0 !important; transition: none !important; }
   .tl-node { transform: none !important; transition: none !important; }
 }
+.msg p.sign { font-size: clamp(32px, 9.5vw, 40px); }
+.msg p.sign.lang-mr { font-size: clamp(22px, 6vw, 26px); }
