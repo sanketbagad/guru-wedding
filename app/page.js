@@ -9,14 +9,16 @@ import Music from "@/components/Music";
 import Timeline from "@/components/Timeline";
 import Marquee from "@/components/Marquee";
 import { Orn, Sprig, Lotus } from "@/components/Ornaments";
+import Mandala from "@/components/Mandala";
 
-// A gold frame that draws itself around the hero once the envelope opens
+// A gold double frame that draws itself around the hero once the envelope opens
 function DrawFrame() {
   return (
-    <svg className="drawframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="1" y="1" width="98" height="98" pathLength="1" vectorEffect="non-scaling-stroke" />
-      <rect x="3" y="3" width="94" height="94" pathLength="1" vectorEffect="non-scaling-stroke" />
-    </svg>
+    <div className="drawframe" aria-hidden="true">
+      {[0, 1].map((k) => (
+        <div className={`df df${k}`} key={k}><i className="t" /><i className="r" /><i className="b" /><i className="l" /></div>
+      ))}
+    </div>
   );
 }
 
@@ -63,18 +65,29 @@ export default function Page() {
 
       <header className={`hero ${opened ? "go" : ""}`}>
         <div className="glow" aria-hidden="true" />
+        <Mandala className="hero-mandala" />
         <div className="card herocard">
           <DrawFrame />
-          <Sprig pos="tl" /><Sprig pos="br" />
+          <span className="corner c1" aria-hidden="true" /><span className="corner c2" aria-hidden="true" /><span className="corner c3" aria-hidden="true" /><span className="corner c4" aria-hidden="true" />
           <p className={`kicker h1a ${L}`}>{t.ganesh}</p>
-          <div className="h1a" style={{ "--i": 1 }}><Orn /></div>
+          <div className="mono h1a" style={{ "--i": 1 }} aria-hidden="true">
+            <span className="mono-d"><span className="mono-t script">{lang === "mr" ? "यो" : "Y"}</span></span>
+            <i />
+            <span className="mono-d"><span className="mono-t script">{lang === "mr" ? "पू" : "P"}</span></span>
+          </div>
           <h1 className={L}>
             <span className="ink script shimmer" style={{ "--i": 2 }}>{t.groom}</span>
             <span className="amp script shimmer h1a" style={{ "--i": 3 }}>{t.and}</span>
             <span className="ink script shimmer" style={{ "--i": 4 }}>{t.bride}</span>
           </h1>
           <p className={`sub h1a ${L}`} style={{ "--i": 6 }}>{t.gettingMarried}</p>
-          <p className={`when h1a ${L}`} style={{ "--i": 7 }}>{t.heroDate}</p>
+          <div className="std h1a" style={{ "--i": 7 }}>
+            <div><small className={L}>{lang === "mr" ? "रविवार" : "Sunday"}</small><b>{lang === "mr" ? "१३" : "13"}</b><span className={L}>{lang === "mr" ? "हळदी" : "Haldi"}</span></div>
+            <em aria-hidden="true" />
+            <div><small className={L}>{lang === "mr" ? "डिसेंबर २०२६" : "December 2026"}</small><b className={`std-place ${L}`}>{lang === "mr" ? "खेड-दिगर" : "Khed-Digar"}</b><span className={L}>{lang === "mr" ? "ता. शहादा" : "Tal: Shahada"}</span></div>
+            <em aria-hidden="true" />
+            <div><small className={L}>{lang === "mr" ? "सोमवार" : "Monday"}</small><b>{lang === "mr" ? "१४" : "14"}</b><span className={L}>{lang === "mr" ? "विवाह · ११:२१" : "Wedding · 11:21"}</span></div>
+          </div>
           <div className="scrollcue h1a" style={{ "--i": 8 }} aria-hidden="true"><span /></div>
         </div>
       </header>
