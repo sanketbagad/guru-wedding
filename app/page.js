@@ -23,7 +23,7 @@ function DrawFrame() {
 }
 
 export default function Page() {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState("mr");
   const [opened, setOpened] = useState(false);
   const [burst, setBurst] = useState(0);
   const [scratched, setScratched] = useState(0);
@@ -33,11 +33,11 @@ export default function Page() {
   const L = lang === "mr" ? "lang-mr" : "";
 
   useEffect(() => {
-    try { if (localStorage.getItem("yp-lang") === "mr") setLang("mr"); } catch {}
+    try { if (localStorage.getItem("yp-lang-v2") === "en") setLang("en"); } catch {}
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
-    try { localStorage.setItem("yp-lang", lang); } catch {}
+    try { localStorage.setItem("yp-lang-v2", lang); } catch {}
   }, [lang]);
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.18 });

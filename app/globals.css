@@ -231,7 +231,7 @@ h2.lang-mr { font: 400 clamp(26px, 6.5vw, 34px)/1.45 var(--mr-d); }
 @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
 
 /* timeline */
-.tl { position: relative; padding-left: 70px; margin-top: 10px; text-align: left; --p: 0; }
+.tline { position: relative; padding-left: 70px; margin-top: 10px; text-align: left; --p: 0; }
 .tl-line { position: absolute; left: 28px; top: 10px; bottom: 10px; width: 2px; background: #efe5ca; }
 .tl-fill { position: absolute; inset: 0; background: linear-gradient(var(--gold-l), var(--gold), var(--gold-d)); transform-origin: top; transform: scaleY(var(--p)); }
 .tl-item { position: relative; padding: 14px 0; opacity: 0; transform: translateX(46px); transition: opacity .8s ease var(--d), transform .9s cubic-bezier(.2,.7,.2,1) var(--d); }
@@ -242,7 +242,7 @@ h2.lang-mr { font: 400 clamp(26px, 6.5vw, 34px)/1.45 var(--mr-d); }
 .tl-node svg { width: 32px; height: 32px; }
 .tl-card { border: 1px solid var(--line); padding: 18px clamp(14px, 4vw, 24px); background: #fff; transition: transform .35s ease, box-shadow .35s ease, border-color .35s; }
 .tl-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #c7a0521f; border-color: var(--gold); }
-@media (max-width: 420px) { .tl { padding-left: 58px; } .tl-line { left: 22px; } .tl-node { left: -56px; width: 44px; height: 44px; } .ev { grid-template-columns: 84px minmax(0, 1fr); } }
+@media (max-width: 420px) { .tline { padding-left: 58px; } .tl-line { left: 22px; } .tl-node { left: -56px; width: 44px; height: 44px; } .ev { grid-template-columns: 84px minmax(0, 1fr); } }
 
 /* venue + music */
 .pin { width: 54px; height: 64px; display: block; margin: 0 auto 8px; animation: bob 2.4s ease-in-out infinite; }
@@ -300,7 +300,7 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); }
 .msg p { font-size: 18px; }
 .sign { font-size: clamp(30px, 9vw, 38px); }
 
-.tl { padding-left: 56px; }
+.tline { padding-left: 56px; }
 .tl-line { left: 21px; }
 .tl-node { left: -56px; top: 22px; width: 44px; height: 44px; }
 .tl-node svg { width: 28px; height: 28px; }
@@ -335,7 +335,7 @@ h2 { font-size: clamp(28px, 8.4vw, 40px); }
   .tiles { gap: 18px; max-width: 430px; }
   .tile { outline-offset: 4px; }
   .count { gap: 10px; max-width: 440px; }
-  .tl { padding-left: 72px; }
+  .tline { padding-left: 72px; }
   .tl-line { left: 28px; }
   .tl-node { left: -62px; top: 26px; width: 50px; height: 50px; }
   .tl-node svg { width: 32px; height: 32px; }

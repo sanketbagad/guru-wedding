@@ -10,10 +10,13 @@ const Kalash = () => (
 
 export default function Timeline({ days, L, addCal, cal }) {
   const ref = useRef(null);
+  const seen = useRef(false);
+  // re-run when the language changes so every item is (re)observed and stays visible
   useEffect(() => {
     const el = ref.current;
     const items = el.querySelectorAll(".tl-item");
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.3 });
+    if (seen.current) items.forEach((i) => i.classList.add("in"));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.current = true; } }), { threshold: 0.2 });
     items.forEach((i) => io.observe(i));
     let raf;
     const onScroll = () => {
@@ -27,12 +30,12 @@ export default function Timeline({ days, L, addCal, cal }) {
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     return () => { io.disconnect(); removeEventListener("scroll", onScroll); };
-  }, []);
+  }, [L]);
   return (
-    <div className="tl" ref={ref}>
+    <div className="tline" ref={ref}>
       <div className="tl-line"><div className="tl-fill" /></div>
       {days.map((d, i) => (
-        <div className="tl-item" key={d.label} style={{ "--d": `${i * 0.12}s` }}>
+        <div className="tl-item" key={d.cal} style={{ "--d": `${i * 0.12}s` }}>
           <div className="tl-node">{d.cal === "haldi" ? <Haldi /> : <Kalash />}</div>
           <div className="tl-card">
             <div className="dhead"><b className={L}>{d.label}</b><span className={L}>{d.date}</span></div>
