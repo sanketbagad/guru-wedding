@@ -7,6 +7,12 @@ schedule, venue and an English / मराठी switch.
 ## Edit the text
 All wording, dates, the map link and calendar links are in `lib/content.js`.
 
+## Music
+The site plays an original instrumental (Raag Yaman: tanpura, santoor, flute, soft tabla)
+generated in the browser. To use your own song instead, upload an MP3 named
+`music.mp3` into the `public/` folder — the site will play that file automatically.
+Only use a song you have the right to share publicly.
+
 ## Run locally
 ```bash
 npm install

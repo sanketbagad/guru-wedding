@@ -1,59 +1,85 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { T, CAL, MAPS_URL } from "@/lib/content";
 import Envelope from "@/components/Envelope";
 import ScratchTile from "@/components/ScratchTile";
 import Countdown from "@/components/Countdown";
 import Petals from "@/components/Petals";
+import Music from "@/components/Music";
+import Timeline from "@/components/Timeline";
+import Marquee from "@/components/Marquee";
 import { Orn, Sprig, Lotus } from "@/components/Ornaments";
+
+// A gold frame that draws itself around the hero once the envelope opens
+function DrawFrame() {
+  return (
+    <svg className="drawframe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="1" y="1" width="98" height="98" pathLength="1" vectorEffect="non-scaling-stroke" />
+      <rect x="3" y="3" width="94" height="94" pathLength="1" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
 
 export default function Page() {
   const [lang, setLang] = useState("en");
+  const [opened, setOpened] = useState(false);
   const [burst, setBurst] = useState(0);
   const [scratched, setScratched] = useState(0);
   const [revealAll, setRevealAll] = useState(false);
+  const music = useRef(null);
   const t = T[lang];
   const L = lang === "mr" ? "lang-mr" : "";
 
   useEffect(() => {
-    try { const s = localStorage.getItem("yp-lang"); if (s === "mr") setLang("mr"); } catch {}
+    try { if (localStorage.getItem("yp-lang") === "mr") setLang("mr"); } catch {}
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
     try { localStorage.setItem("yp-lang", lang); } catch {}
   }, [lang]);
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.15 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.18 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   useEffect(() => { if (scratched >= 3) { setRevealAll(true); setBurst((b) => b + 1); } }, [scratched]);
 
-  const opened = () => {
+  const onOpen = () => {
     document.body.classList.remove("locked");
-    setTimeout(() => setBurst((b) => b + 1), 1800);
+    music.current?.start();
+    setTimeout(() => setOpened(true), 1500);
+    setTimeout(() => setBurst((b) => b + 1), 1900);
   };
-  const tileDone = () => setScratched((n) => n + 1);
 
   return (
     <>
-      <Envelope t={t} lang={lang} onOpen={opened} />
+      <Envelope t={t} lang={lang} onOpen={onOpen} />
       <div className="lang" role="group" aria-label="Language">
         <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
         <button aria-pressed={lang === "mr"} onClick={() => setLang("mr")}>मराठी</button>
       </div>
+      <Music ref={music} label={t.music} />
       <Petals burst={burst} />
 
-      <header className="hero">
-        <div className="card">
+      <header className={`hero ${opened ? "go" : ""}`}>
+        <div className="glow" aria-hidden="true" />
+        <div className="card herocard">
+          <DrawFrame />
           <Sprig pos="tl" /><Sprig pos="br" />
-          <p className={`kicker ${L}`}>{t.ganesh}</p>
-          <Orn />
-          <h1 className={`script ${L}`}>{t.groom}<span className="amp">{t.and}</span>{t.bride}</h1>
-          <p className={`sub ${L}`}>{t.gettingMarried}</p>
-          <p className={`when ${L}`}>{t.heroDate}</p>
+          <p className={`kicker h1a ${L}`}>{t.ganesh}</p>
+          <div className="h1a" style={{ "--i": 1 }}><Orn /></div>
+          <h1 className={L}>
+            <span className="ink script shimmer" style={{ "--i": 2 }}>{t.groom}</span>
+            <span className="amp script shimmer h1a" style={{ "--i": 3 }}>{t.and}</span>
+            <span className="ink script shimmer" style={{ "--i": 4 }}>{t.bride}</span>
+          </h1>
+          <p className={`sub h1a ${L}`} style={{ "--i": 6 }}>{t.gettingMarried}</p>
+          <p className={`when h1a ${L}`} style={{ "--i": 7 }}>{t.heroDate}</p>
+          <div className="scrollcue h1a" style={{ "--i": 8 }} aria-hidden="true"><span /></div>
         </div>
       </header>
+
+      <Marquee text={t.marquee} L={L} />
 
       <main className="wrap">
         <section className="sec reveal">
@@ -63,20 +89,23 @@ export default function Page() {
             <h2 className={L} style={{ marginTop: 10 }}>{t.blessingsTitle}</h2>
             <p className={L} style={{ margin: 0 }}>{t.blessingsLine}</p>
             <Orn />
-            <div className="fam">
+            <div className="fam stagger">
               <div><b className={L}>{t.groomFamLabel}</b><span className={L}>{t.groomFam}</span></div>
               <div><b className={L}>{t.brideFamLabel}</b><span className={L}>{t.brideFam}</span></div>
             </div>
           </div>
         </section>
 
-        <section className="sec reveal">
+        <section className="sec reveal couple-sec">
           <div className="couple">
-            <span className={`nm script ${L}`}>{t.groomFull}</span>
-            <span className={`par ${L}`}>{t.groomParent}</span>
+            <span className={`nm script shimmer from-l ${L}`}>{t.groomFull}</span>
+            <span className={`par from-l ${L}`}>{t.groomParent}</span>
+            <span className="knot" aria-hidden="true">
+              <svg viewBox="0 0 120 40"><path d="M2 20H44M76 20H118" /><path className="hrt" d="M60 34C48 26 42 20 44 13c1.6-5 9-6 16 2 7-8 14.4-7 16-2 2 7-4 13-16 21Z" /></svg>
+            </span>
             <span className={`with ${L}`}>{t.with}</span>
-            <span className={`nm script ${L}`}>{t.brideFull}</span>
-            <span className={`par ${L}`}>{t.brideParent}</span>
+            <span className={`nm script shimmer from-r ${L}`}>{t.brideFull}</span>
+            <span className={`par from-r ${L}`}>{t.brideParent}</span>
           </div>
         </section>
 
@@ -85,12 +114,12 @@ export default function Page() {
             <Sprig pos="tl" /><Sprig pos="br" />
             <h2 className={L}>{t.dateTitle}</h2>
             <p className={`muted ${L}`} style={{ margin: 0 }}>{t.scratch}</p>
-            <div className="tiles">
-              <ScratchTile onDone={tileDone} revealed={revealAll}><b>14</b><small className={L}>{t.day}</small></ScratchTile>
-              <ScratchTile onDone={tileDone} revealed={revealAll}><b className={lang === "mr" ? "lang-mr" : "sm"}>{t.monthName}</b><small className={L}>{t.month}</small></ScratchTile>
-              <ScratchTile onDone={tileDone} revealed={revealAll}><b>2026</b><small className={L}>{t.year}</small></ScratchTile>
+            <div className="tiles stagger">
+              <ScratchTile onDone={() => setScratched((n) => n + 1)} revealed={revealAll}><b>14</b><small className={L}>{t.day}</small></ScratchTile>
+              <ScratchTile onDone={() => setScratched((n) => n + 1)} revealed={revealAll}><b className={lang === "mr" ? "lang-mr" : "sm"}>{t.monthName}</b><small className={L}>{t.month}</small></ScratchTile>
+              <ScratchTile onDone={() => setScratched((n) => n + 1)} revealed={revealAll}><b>2026</b><small className={L}>{t.year}</small></ScratchTile>
             </div>
-            {revealAll && <p className={`muted ${L}`}>{t.muhurat}</p>}
+            {revealAll && <p className={`muted pop ${L}`}>{t.muhurat}</p>}
             <Countdown t={t} />
           </div>
         </section>
@@ -102,34 +131,25 @@ export default function Page() {
             <Orn />
             <p className={L}>{t.dear}</p>
             <p className={L}>{t.message}</p>
-            <p className={`sign script ${L}`}>{t.signoff}</p>
+            <p className={`sign script shimmer ${L}`}>{t.signoff}</p>
           </div>
         </section>
 
         <section className="sec reveal">
           <Lotus />
           <h2 className={L}>{t.scheduleTitle}</h2>
-          {t.days.map((d) => (
-            <div className="day" key={d.label}>
-              <div className="dhead"><b className={L}>{d.label}</b><span className={L}>{d.date}</span></div>
-              {d.events.map((e) => (
-                <div className="ev" key={e.name}>
-                  <div className={`t ${L}`}>{e.time}</div>
-                  <div><h3 className={L}>{e.name}</h3><p className={L}>{e.place}</p></div>
-                </div>
-              ))}
-              <a className={`btn ${L}`} href={CAL[d.cal]} target="_blank" rel="noopener noreferrer">{t.addCal}</a>
-            </div>
-          ))}
+          <Orn />
+          <Timeline days={t.days} L={L} addCal={t.addCal} cal={CAL} />
         </section>
 
         <section className="sec reveal">
           <h2 className={L}>{t.venueTitle}</h2>
           <Orn />
           <div className="venue">
+            <svg className="pin" viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="64" rx="12" ry="3" fill="#0000001a" /><path d="M30 4C18 4 10 13 10 24c0 15 20 36 20 36s20-21 20-36C50 13 42 4 30 4Z" fill="#fff" stroke="#c7a052" strokeWidth="2" /><path d="M30 31c-6-4-9-7-8-11 1-3 5-3 8 1 3-4 7-4 8-1 1 4-2 7-8 11Z" fill="#c7a052" /></svg>
             <p className={`pl ${L}`}>{t.venue}</p>
             <p className={`muted ${L}`} style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{t.venueWhen}</p>
-            <a className={`btn solid ${L}`} href={MAPS_URL} target="_blank" rel="noopener noreferrer">{t.maps}</a>
+            <a className={`btn solid shine ${L}`} href={MAPS_URL} target="_blank" rel="noopener noreferrer">{t.maps}</a>
           </div>
         </section>
       </main>
@@ -140,7 +160,7 @@ export default function Page() {
       </section>
 
       <footer className="end reveal">
-        <p className={`big script ${L}`}>{t.hope}</p>
+        <p className={`big script shimmer ${L}`}>{t.hope}</p>
         <p className={`names ${L}`}>{t.couple}</p>
         <div className="comp"><span className={L}>{t.compliments}</span><b className={L}>{t.hosts}</b></div>
       </footer>
